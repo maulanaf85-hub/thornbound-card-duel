@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>THORNBOUND — Duel of the Four Wilds · 48-card browser duel</title>
+<link rel="stylesheet" href="css/table.css">
+<link rel="stylesheet" href="css/cards.css">
+</head>
+<body>
+<canvas id="fx"></canvas>
+<div id="app">
+  <header id="topbar">
+    <div class="brand"><span class="brand-mark">🌿</span> THORNBOUND <span class="brand-sub">Duel of the Four Wilds</span></div>
+    <div id="campaign-pips" title="Campaign progress"></div>
+    <div class="top-stats">
+      <span id="stat-turn" class="stat">Turn 1</span>
+      <span id="stat-score" class="stat gold">★ Score 0</span>
+      <span id="stat-resonance" class="stat violet">✦ Resonance 0</span>
+    </div>
+    <div class="top-buttons">
+      <button id="btn-help" title="How to play (H)">? Help</button>
+      <button id="btn-mute" title="Sound on/off (M)">🔊</button>
+      <button id="btn-restart" title="Restart duel">↻ Duel</button>
+    </div>
+  </header>
+  <div id="layout">
+    <aside id="side">
+      <section class="panel" id="wheel-panel">
+        <h3>Counter Wheel <span class="panel-note">+2 damage</span></h3>
+        <div id="suit-wheel"></div>
+        <p class="wheel-caption">Attack with the suit that beats theirs.<br>Same suit twice in a turn = <b>Resonance +1/+1</b>.</p>
+      </section>
+      <section class="panel grow">
+        <h3>Duel Log</h3>
+        <div id="log"></div>
+      </section>
+      <section class="panel" id="keys-panel">
+        <h3>Controls</h3>
+        <p><kbd>1–8</kbd> pick card · <kbd>←→</kbd> lane · <kbd>Enter</kbd> play / attack</p>
+        <p><kbd>E</kbd> end turn · <kbd>Esc</kbd> cancel · <kbd>H</kbd> help · <kbd>M</kbd> mute</p>
+        <p class="dim">Mouse: click a card, then a glowing lane or target.</p>
+      </section>
+    </aside>
+    <main id="table">
+      <section id="foe-hero" class="hero-row"></section>
+      <section id="foe-board" class="board-row"></section>
+      <div id="midline"><span id="phase-label">Your turn</span><button id="btn-end">End Turn ⏎</button></div>
+      <section id="player-board" class="board-row"></section>
+      <section id="player-hero" class="hero-row"></section>
+      <div id="hint"></div>
+      <section id="hand"></section>
+    </main>
+  </div>
+  <div id="banner"></div>
+  <div id="screen" class="hidden"></div>
+</div>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
